@@ -22,5 +22,3 @@ py.exe manage.py runserver
 ```
 docker compose up --build
 ```
-
-test ci
