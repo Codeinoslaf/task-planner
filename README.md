@@ -20,5 +20,5 @@ py.exe manage.py runserver
 
 ## remotely:
 ```
-...
+docker compose up --build
 ```

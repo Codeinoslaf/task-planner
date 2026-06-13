@@ -1,0 +1,39 @@
+stages:
+  - lint
+  - test
+  - build
+
+image: docker:cli
+services:
+  - docker:dind
+
+variables:
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+
+default:
+  before_script:
+    # Берем временный файл из переменной GitLab и копируем его в корень проекта как .env
+    - cp $ENV_FILE_SECRET .env
+    - echo "Файл .env успешно создан из секретов GitLab!"
+
+# --- 1. СТАДИЯ LINT ---
+flake8_check:
+  stage: lint
+  script:
+    - echo "Запускаем проверку кода Flake8..."
+    - docker compose run --rm app flake8 .
+
+# --- 2. СТАДИЯ TEST ---
+django_tests:
+  stage: test
+  script:
+    - echo "Запускаем Unit-тесты Django..."
+    - docker compose run --rm app python manage.py test
+
+# --- 3. СТАДИЯ BUILD ---
+build_image:
+  stage: build
+  script:
+    - echo "Проверяем, что Docker-образы успешно собираются..."
+    - docker compose build
