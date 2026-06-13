@@ -5,6 +5,9 @@ stages:
 
 image: docker:cli
 
+variables:
+  DOCKER_HOST: "unix:///var/run/docker.sock"
+  
 default:
   tags:
       - my-local-runner
