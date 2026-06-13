@@ -7,10 +7,10 @@ image: docker:cli
 
 variables:
   DOCKER_HOST: "unix:///var/run/docker.sock"
-  
+
 default:
   tags:
-      - my-local-runner
+    - my-local-runner
   before_script:
     # Берем временный файл из переменной GitLab и копируем его в корень проекта как .env
     - cp $ENV_FILE_SECRET adaptive_tasks/.env
@@ -21,14 +21,14 @@ flake8_check:
   stage: lint
   script:
     - echo "Запускаем проверку кода Flake8..."
-    - docker compose run --rm app flake8 .
+    - docker compose run --build --rm app flake8 .
 
 # --- 2. СТАДИЯ TEST ---
 django_tests:
   stage: test
   script:
     - echo "Запускаем Unit-тесты Django..."
-    - docker compose run --rm app python manage.py test
+    - docker compose run --build --rm app python manage.py test
 
 # --- 3. СТАДИЯ BUILD ---
 build_image:
