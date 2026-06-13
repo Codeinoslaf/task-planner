@@ -16,7 +16,7 @@ default:
       - my-local-runner
   before_script:
     # Берем временный файл из переменной GitLab и копируем его в корень проекта как .env
-    - cp $ENV_FILE_SECRET .env
+    - cp $ENV_FILE_SECRET adaptive_tasks/.env
     - echo "Файл .env успешно создан из секретов GitLab!"
 
 # --- 1. СТАДИЯ LINT ---
