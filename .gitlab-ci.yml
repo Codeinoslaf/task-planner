@@ -12,6 +12,8 @@ variables:
   DOCKER_TLS_CERTDIR: ""
 
 default:
+  tags:
+      - my-local-runner
   before_script:
     # Берем временный файл из переменной GitLab и копируем его в корень проекта как .env
     - cp $ENV_FILE_SECRET .env
