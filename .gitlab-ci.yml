@@ -41,7 +41,7 @@ deploy_dev:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   script:
     - echo "Разворачиваем приложение в среде разработки..."
-    - docker compose -p dev up -d --build
+    # - docker compose -p dev up -d --build
 
 deploy_prod:
   stage: deploy_prod
@@ -49,4 +49,4 @@ deploy_prod:
     - if: '$CI_COMMIT_BRANCH == "main"'
   script:
     - echo "Разворачиваем приложение в продакшн-среде..."
-    - docker compose -p prod up -d --build
+    # - docker compose -p prod up -d --build
