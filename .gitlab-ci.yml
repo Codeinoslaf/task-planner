@@ -45,7 +45,7 @@ deploy_dev:
     - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
       cd planner-task &&
       git checkout dev &&
-      git pull origin dev &&
+      git pull origin dev
       "
 
     - echo "2. Перекидываем секретный .env файл в уже созданную папку..."
