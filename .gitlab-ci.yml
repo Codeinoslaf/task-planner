@@ -40,7 +40,7 @@ deploy_dev:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   script:
     - echo "Подключаемся к DEV-серверу..."
-    - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY .env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/.env
+    - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY adaptive_tasks/.env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/adaptive_tasks/
     - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
       cd planner-task &&
       git checkout dev &&
