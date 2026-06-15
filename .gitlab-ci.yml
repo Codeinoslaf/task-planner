@@ -1,7 +1,8 @@
 stages:
   - lint
   - test
-  - build
+  - deploy_dev
+  - deploy_prod
 
 image: docker:cli
 
@@ -12,6 +13,7 @@ default:
   tags:
     - my-local-runner
   before_script:
+    - apk add --no-cache rsync openssh-client
     # Берем временный файл из переменной GitLab и копируем его в корень проекта как .env
     - cp $ENV_FILE_SECRET adaptive_tasks/.env
     - echo "Файл .env успешно создан из секретов GitLab!"
@@ -30,9 +32,39 @@ django_tests:
     - echo "Запускаем Unit-тесты Django..."
     - docker compose run --build --rm app python manage.py test
 
-# --- 3. СТАДИЯ BUILD ---
-build_image:
-  stage: build
+deploy_dev:
+  stage: deploy_dev
+  variables:
+    SERVER_IP: $DEV_SERVER_IP
+    SERVER_PATH_TO_KEY: $DEV_SERVER_PATH_TO_KEY
+    SERVER_USER: $DEV_SERVER_USER
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
   script:
-    - echo "Проверяем, что Docker-образы успешно собираются..."
-    - docker compose build
+    - echo "Подключаемся к DEV-серверу..."
+    - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY .env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/.env
+    - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
+      cd planner-task &&
+      git checkout dev &&
+      git pull origin dev &&
+      docker compose up -d --build
+      "
+
+deploy_prod:
+  stage: deploy_prod
+  variables:
+    SERVER_IP: $PROD_SERVER_IP
+    SERVER_PATH_TO_KEY: $PROD_SERVER_PATH_TO_KEY
+    SERVER_USER: $PROD_SERVER_USER
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  script:
+    - echo "Синхронизируем файлы на PROD через rsync..."
+    - rsync -avz --exclude='.git' -e "ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY" ./* $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/
+
+    - echo "Запускаем обновление контейнеров на PROD..."
+    - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
+      cd planner-task &&
+      docker compose up -d --build
+      "
