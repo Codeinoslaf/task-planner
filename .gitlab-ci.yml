@@ -38,13 +38,22 @@ deploy_dev:
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   script:
+    - echo "Устанавливаем строгие права на файл ключа"
     - chmod 400 $SERVER_PATH_TO_KEY
-    - echo "Подключаемся к DEV-серверу..."
-    - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY adaptive_tasks/.env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/adaptive_tasks/
+
+    - echo "1. Подключаемся к DEV-серверу..."
     - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
       cd planner-task &&
       git checkout dev &&
       git pull origin dev &&
+      "
+
+    - echo "2. Перекидываем секретный .env файл в уже созданную папку..."
+    - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY adaptive_tasks/.env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/adaptive_tasks/
+
+    - echo "3. Запускаем обновление контейнеров на DEV..."
+    - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
+      cd planner-task &&
       docker compose up -d --build
       "
 
