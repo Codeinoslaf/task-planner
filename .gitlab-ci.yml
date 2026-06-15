@@ -14,7 +14,6 @@ default:
     - my-local-runner
   before_script:
     - apk add --no-cache rsync openssh-client
-    # Берем временный файл из переменной GitLab и копируем его в корень проекта как .env
     - cp $ENV_FILE_SECRET adaptive_tasks/.env
     - echo "Файл .env успешно создан из секретов GitLab!"
 
@@ -39,6 +38,7 @@ deploy_dev:
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   script:
+    - chmod 400 $SERVER_PATH_TO_KEY
     - echo "Подключаемся к DEV-серверу..."
     - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY adaptive_tasks/.env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/adaptive_tasks/
     - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
@@ -58,6 +58,7 @@ deploy_prod:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: manual
   script:
+    - chmod 400 $SERVER_PATH_TO_KEY
     - echo "Синхронизируем файлы на PROD через rsync..."
     - rsync -avz --exclude='.git' -e "ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY" ./* $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/
 
