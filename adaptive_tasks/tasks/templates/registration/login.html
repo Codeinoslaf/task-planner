@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,7 @@
                 if (localStorage.getItem('taskPlannerTheme') === 'light') {
                     document.documentElement.classList.add('theme-light');
                 }
-            } catch (e) {}
+            } catch (e) { }
         }());
     </script>
     <link rel="stylesheet" href="{% static 'tasks/css/base.css' %}">
@@ -33,13 +34,20 @@
             background: rgba(15, 23, 42, 0.7);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(139, 92, 246, 0.25);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05) inset;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
             animation: fadeUp 0.5s ease both;
         }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .login-card__title {
@@ -142,107 +150,105 @@
         }
     </style>
 </head>
+
 <body>
 
-<nav class="top-nav">
-    <div class="top-nav__logo">✨ Task Planner</div>
-    <div class="top-nav__links">
-        <a href="{% url 'register' %}">📝 Регистрация</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" title="Переключить тему" aria-label="Переключить тему">
-            <span class="theme-toggle__icon" id="theme-toggle-icon">☀️</span>
-        </button>
-    </div>
-</nav>
+    <nav class="top-nav">
+        <div class="top-nav__logo">✨ Task Planner</div>
+        <div class="top-nav__links">
+            <a href="{% url 'register' %}">📝 Регистрация</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" title="Переключить тему"
+                aria-label="Переключить тему">
+                <span class="theme-toggle__icon" id="theme-toggle-icon">☀️</span>
+            </button>
+        </div>
+    </nav>
 
-<main class="page-wrapper">
-    <div class="login-wrapper">
-        <div class="login-card">
-            <h1 class="login-card__title">Добро пожаловать</h1>
-            <p class="login-card__subtitle">Войдите, чтобы продолжить</p>
+    <main class="page-wrapper">
+        <div class="login-wrapper">
+            <div class="login-card">
+                <h1 class="login-card__title">Добро!</h1>
+                <p class="login-card__subtitle">Войдите, чтобы продолжить</p>
 
-            {% if form.non_field_errors %}
+                {% if form.non_field_errors %}
                 <div class="alert-error">
                     {{ form.non_field_errors }}
                 </div>
-            {% endif %}
+                {% endif %}
 
-            <form method="post">
-                {% csrf_token %}
+                <form method="post">
+                    {% csrf_token %}
 
-                <div class="form-group">
-                    <label for="id_username">Email</label>
-                    <input
-                        type="email"
-                        id="id_username"
-                        name="username"
-                        placeholder="your@email.com"
-                        value="{{ form.username.value|default:'' }}"
-                        autocomplete="email"
-                    >
-                    {% if form.username.errors %}
+                    <div class="form-group">
+                        <label for="id_username">Email</label>
+                        <input type="email" id="id_username" name="username" placeholder="your@email.com"
+                            value="{{ form.username.value|default:'' }}" autocomplete="email">
+                        {% if form.username.errors %}
                         <div class="form-error">{{ form.username.errors|join:", " }}</div>
-                    {% endif %}
-                </div>
-
-                <div class="form-group">
-                    <label for="id_password">Пароль</label>
-                    <div class="input-password-wrapper">
-                        <input
-                            type="password"
-                            id="id_password"
-                            name="password"
-                            placeholder="••••••••"
-                            autocomplete="current-password"
-                        >
-                        <button type="button" class="toggle-password" onclick="togglePassword()" aria-label="Показать пароль">
-                            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                            <svg id="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-                                <line x1="1" y1="1" x2="23" y2="23"/>
-                            </svg>
-                        </button>
+                        {% endif %}
                     </div>
-                    {% if form.password.errors %}
+
+                    <div class="form-group">
+                        <label for="id_password">Пароль</label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="id_password" name="password" placeholder="••••••••"
+                                autocomplete="current-password">
+                            <button type="button" class="toggle-password" onclick="togglePassword()"
+                                aria-label="Показать пароль">
+                                <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg id="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                    <line x1="1" y1="1" x2="23" y2="23" />
+                                </svg>
+                            </button>
+                        </div>
+                        {% if form.password.errors %}
                         <div class="form-error">{{ form.password.errors|join:", " }}</div>
-                    {% endif %}
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn login-btn">
+                        <span>Войти</span>
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+                    &nbsp;·&nbsp;
+                    <a href="{% url 'password_reset' %}">Забыли пароль?</a>
                 </div>
-
-                <button type="submit" class="btn login-btn">
-                    <span>Войти</span>
-                </button>
-            </form>
-
-            <div class="login-footer">
-                Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
-                &nbsp;·&nbsp;
-                <a href="{% url 'password_reset' %}">Забыли пароль?</a>
             </div>
         </div>
-    </div>
-</main>
+    </main>
 
-<script>
-    function togglePassword() {
-        const input = document.getElementById('id_password');
-        const eyeIcon = document.getElementById('eye-icon');
-        const eyeOffIcon = document.getElementById('eye-off-icon');
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('id_password');
+            const eyeIcon = document.getElementById('eye-icon');
+            const eyeOffIcon = document.getElementById('eye-off-icon');
 
-        if (input.type === 'password') {
-            input.type = 'text';
-            eyeIcon.style.display = 'none';
-            eyeOffIcon.style.display = 'block';
-        } else {
-            input.type = 'password';
-            eyeIcon.style.display = 'block';
-            eyeOffIcon.style.display = 'none';
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.style.display = 'none';
+                eyeOffIcon.style.display = 'block';
+            } else {
+                input.type = 'password';
+                eyeIcon.style.display = 'block';
+                eyeOffIcon.style.display = 'none';
+            }
         }
-    }
-</script>
-<script src="{% static 'tasks/js/theme.js' %}"></script>
+    </script>
+    <script src="{% static 'tasks/js/theme.js' %}"></script>
 
 </body>
+
 </html>

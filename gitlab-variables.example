@@ -1,0 +1,13 @@
+DEV_SERVER_IP=example
+DEV_SERVER_USER=example
+
+PROD_SERVER_IP=example
+PROD_SERVER_USER=example
+
+DEV_SERVER_KEY=-----BEGIN RSA PRIVATE KEY-----
+example
+-----END RSA PRIVATE KEY-----
+
+PROD_SERVER_KEY=-----BEGIN RSA PRIVATE KEY-----
+example
+-----END RSA PRIVATE KEY-----
