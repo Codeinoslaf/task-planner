@@ -39,6 +39,16 @@ deploy_dev:
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
   script:
+  # --- ДИАГНОСТИКА ---
+    - echo "=== ПРОВЕРКА ПЕРЕМЕННЫХ ==="
+    - echo "IP сервера - $SERVER_IP"
+    - echo "Пользователь - $SERVER_USER"
+    - echo "Путь к ключу - $SERVER_PATH_TO_KEY"
+    - ls -la $SERVER_PATH_TO_KEY || echo "Файла ключа не существует!"
+    - echo "========================="
+    
+    - echo "Перекидываем секретный .env файл на DEV-сервер..."
+    - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY .env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/.env
     - echo "Подключаемся к DEV-серверу..."
     - scp -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY .env $SERVER_USER@$SERVER_IP:/home/$SERVER_USER/planner-task/.env
     - ssh -o StrictHostKeyChecking=no -i $SERVER_PATH_TO_KEY $SERVER_USER@$SERVER_IP "
