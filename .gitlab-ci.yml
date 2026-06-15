@@ -34,7 +34,7 @@ deploy_dev:
   stage: deploy_dev
   variables:
     SERVER_IP: $DEV_SERVER_IP
-    SERVER_PATH_TO_KEY: $DEV_SERVER_PATH_TO_KEY
+    SERVER_PATH_TO_KEY: $DEV_SERVER_KEY
     SERVER_USER: $DEV_SERVER_USER
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
@@ -52,7 +52,7 @@ deploy_prod:
   stage: deploy_prod
   variables:
     SERVER_IP: $PROD_SERVER_IP
-    SERVER_PATH_TO_KEY: $PROD_SERVER_PATH_TO_KEY
+    SERVER_PATH_TO_KEY: $PROD_SERVER_KEY
     SERVER_USER: $PROD_SERVER_USER
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
